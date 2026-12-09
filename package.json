@@ -1,0 +1,53 @@
+{
+  "name": "bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Model Context Protocol server for documents and small read-only datasets, with a thin CLI",
+  "license": "MIT",
+  "author": "D. Ziniar",
+  "homepage": "https://github.com/DZiniar/bridge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DZiniar/bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DZiniar/bridge/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "bridge": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "content",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "oxlint src test",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed": "tsx src/cli.ts seed",
+    "tools": "tsx src/cli.ts tools"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-sqlite3": "13.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "oxlint": "^1.90.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
