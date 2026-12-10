@@ -60,9 +60,9 @@ describe("document store", () => {
     expect(documents).toHaveLength(4);
     expect(documents.map((document) => document.slug)).toEqual([
       "analytics-handbook",
+      "bridge-overview",
       "data-handling",
       "support-playbook",
-      "bridge-overview",
     ]);
   });
 
