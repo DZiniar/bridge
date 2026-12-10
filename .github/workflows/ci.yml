@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node 22
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Seed demo data
+        run: npm run seed
+
+      - name: CLI smoke test
+        run: |
+          node dist/cli.js tools
+          node dist/cli.js call list_documents
+          node dist/cli.js call run_readonly_query --json '{"database":"commerce","sql":"SELECT status, COUNT(*) AS n FROM orders GROUP BY status ORDER BY n DESC"}'
+          node dist/cli.js call render_chart --json '{"title":"Orders by status","unit":"orders","points":[{"label":"paid","value":66},{"label":"pending","value":9}]}'
+
+      - name: Mutating query is rejected
+        run: |
+          if node dist/cli.js call run_readonly_query --json '{"database":"commerce","sql":"DELETE FROM orders"}'; then
+            echo "mutating query was not rejected" >&2
+            exit 1
+          fi
