@@ -280,4 +280,4 @@ test/                    Vitest suite
 
 ## License
 
-MIT — Copyright (c) 2025 D. Ziniar. See [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 D. Ziniar. See [LICENSE](LICENSE).
